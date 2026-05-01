@@ -1,0 +1,174 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Blogify Assignment API",
+    "version": "1.0.0",
+    "description": "JWT authentication, role-based access, and blog CRUD APIs."
+  },
+  "servers": [
+    { "url": "http://localhost:5000/api/v1" }
+  ],
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "summary": "Health check",
+        "responses": {
+          "200": { "description": "API is running" }
+        }
+      }
+    },
+    "/auth/register": {
+      "post": {
+        "summary": "Register a user",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["fullName", "email", "password"],
+                "properties": {
+                  "fullName": { "type": "string", "example": "Vinay Kumar" },
+                  "email": { "type": "string", "example": "vinay@example.com" },
+                  "password": { "type": "string", "example": "password123" },
+                  "role": { "type": "string", "enum": ["USER", "ADMIN"], "example": "USER" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "Registered successfully" },
+          "409": { "description": "Email already exists" }
+        }
+      }
+    },
+    "/auth/login": {
+      "post": {
+        "summary": "Login a user",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["email", "password"],
+                "properties": {
+                  "email": { "type": "string", "example": "vinay@example.com" },
+                  "password": { "type": "string", "example": "password123" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Logged in successfully" },
+          "401": { "description": "Invalid credentials" }
+        }
+      }
+    },
+    "/auth/me": {
+      "get": {
+        "summary": "Get current user",
+        "security": [{ "bearerAuth": [] }],
+        "responses": {
+          "200": { "description": "Current user" },
+          "401": { "description": "Missing or invalid token" }
+        }
+      }
+    },
+    "/auth/admin/users": {
+      "get": {
+        "summary": "Admin-only user list",
+        "security": [{ "bearerAuth": [] }],
+        "responses": {
+          "200": { "description": "Users returned" },
+          "403": { "description": "Admin role required" }
+        }
+      }
+    },
+    "/blogs": {
+      "get": {
+        "summary": "List blogs",
+        "parameters": [
+          {
+            "name": "search",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": { "description": "Blog list" }
+        }
+      },
+      "post": {
+        "summary": "Create a blog",
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["title", "body"],
+                "properties": {
+                  "title": { "type": "string", "example": "My first blog" },
+                  "body": { "type": "string", "example": "This is a useful blog post body." },
+                  "coverImageURL": { "type": "string", "example": "https://picsum.photos/800/500" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "Created" },
+          "401": { "description": "Authentication required" }
+        }
+      }
+    },
+    "/blogs/{id}": {
+      "get": {
+        "summary": "Get blog by id",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": { "description": "Blog returned" },
+          "404": { "description": "Blog not found" }
+        }
+      },
+      "put": {
+        "summary": "Update a blog",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": { "description": "Updated" },
+          "403": { "description": "Author or admin required" }
+        }
+      },
+      "delete": {
+        "summary": "Delete a blog",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": { "description": "Deleted" },
+          "403": { "description": "Author or admin required" }
+        }
+      }
+    }
+  }
+}

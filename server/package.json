@@ -1,0 +1,30 @@
+{
+  "name": "blogify-assignment",
+  "version": "1.0.0",
+  "description": "Scalable Blog REST API with JWT auth, roles, Redis caching, MongoDB, and Vite React UI.",
+  "license": "ISC",
+  "author": "Vinay Kumar",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js"
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.4",
+    "express": "^5.1.0",
+    "express-rate-limit": "^8.2.1",
+    "express-validator": "^7.3.0",
+    "helmet": "^8.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.19.0",
+    "redis": "^5.10.0",
+    "sanitize-html": "^2.17.0",
+    "swagger-ui-express": "^5.0.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.10"
+  }
+}
